@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
-# sync_repo.sh - Create a git bundle and sync it to Autofix Bot
+# sync_repo.sh - Create a git bundle and sync it to Sentinel
 #
 # Usage:
 #   Full sync:        ./sync_repo.sh <repo_path> <api_repo_id> [base_ref]
 #   Incremental sync: ./sync_repo.sh <repo_path> <api_repo_id> <base_ref>
 #
-# Requires AUTOFIX_BOT_API_KEY environment variable.
+# Requires SENTINEL_API_KEY environment variable.
 #
-# Creates a git bundle from a local repository and uploads it to Autofix Bot
+# Creates a git bundle from a local repository and uploads it to Sentinel
 # via a signed URL. Returns the sync ID on success.
 
 set -euo pipefail
@@ -17,10 +17,10 @@ REPO_PATH="${1:?Usage: sync_repo.sh <repo_path> <api_repo_id> [base_ref]}"
 API_REPO_ID="${2:?Missing api_repo_id}"
 BASE_REF="${3:-}"
 
-: "${AUTOFIX_BOT_API_KEY:?Set the AUTOFIX_BOT_API_KEY environment variable}"
+: "${SENTINEL_API_KEY:?Set the SENTINEL_API_KEY environment variable}"
 
-API_BASE="https://api.autofix.bot"
-BUNDLE_FILE=$(mktemp /tmp/autofix-bundle-XXXXXX.bundle)
+API_BASE="https://sentinel.deepsource.com/api/v1"
+BUNDLE_FILE=$(mktemp /tmp/sentinel-bundle-XXXXXX.bundle)
 
 cleanup() { rm -f "$BUNDLE_FILE"; }
 trap cleanup EXIT
@@ -49,7 +49,7 @@ fi
 
 SYNC_RESPONSE=$(curl -s -w "\n%{http_code}" \
     -X POST "$API_BASE/repositories/$API_REPO_ID/syncs" \
-    -H "Authorization: Bearer $AUTOFIX_BOT_API_KEY" \
+    -H "Authorization: Bearer $SENTINEL_API_KEY" \
     -H "Content-Type: application/json" \
     -d "$SYNC_BODY")
 
@@ -86,7 +86,7 @@ echo "Waiting for sync to complete..."
 while true; do
     POLL_RESPONSE=$(curl -s \
         "$API_BASE/repositories/$API_REPO_ID/syncs/$SYNC_ID" \
-        -H "Authorization: Bearer $AUTOFIX_BOT_API_KEY")
+        -H "Authorization: Bearer $SENTINEL_API_KEY")
 
     STATUS=$(echo "$POLL_RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin)['status'])")
 

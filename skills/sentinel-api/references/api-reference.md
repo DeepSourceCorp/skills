@@ -1,6 +1,6 @@
-# Autofix Bot API Reference
+# Sentinel API Reference
 
-Base URL: `https://api.autofix.bot`
+Base URL: `https://sentinel.deepsource.com/api/v1`
 
 All requests require: `Authorization: Bearer <API_KEY>`
 
@@ -103,7 +103,7 @@ Returns 204 on success.
 
 ## Syncs
 
-Syncs upload code to Autofix Bot. A sync creates a signed upload URL for uploading a git bundle.
+Syncs upload code to Sentinel. A sync creates a signed upload URL for uploading a git bundle.
 
 ### Bundle format
 
@@ -380,8 +380,8 @@ Use the **Slug** value in `language` and `languages` parameters.
 ## Debugging Headers
 
 Responses include:
-- `AutofixBot-Version` — API version date (e.g., `2025-09-16`)
-- `AutofixBot-Workspace-ID` — Workspace ID
+- `Sentinel-Version` — API version date (e.g., `2025-09-16`)
+- `Sentinel-Workspace-ID` — Workspace ID
 - `Request-ID` — Unique request ID (e.g., `req_dcfyI4yWFYfxNS`)
 
 ## Idempotency

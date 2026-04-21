@@ -21,7 +21,7 @@ skills/
 
 ### Naming Conventions
 
-- **Skill directory**: `kebab-case` (e.g., `autofix-bot-api`, `code-health`)
+- **Skill directory**: `kebab-case` (e.g., `sentinel-api`, `code-health`)
 - **SKILL.md**: Always uppercase, always this exact filename
 - **Scripts**: `kebab-case.sh` or `snake_case.py` (e.g., `sync-repo.sh`, `poll_analysis.sh`)
 - **Skill name must match directory name**
