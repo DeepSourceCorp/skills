@@ -4,13 +4,13 @@ A collection of [agent skills](https://agentskills.io) for working with DeepSour
 
 ## Available Skills
 
-### [autofix-bot-api](skills/autofix-bot-api)
+### [sentinel-api](skills/sentinel-api)
 
-Scan repositories for security vulnerabilities, leaked secrets, and dependency issues using the [Autofix Bot API](https://autofix.bot), and auto-fix detected issues.
+Scan repositories for security vulnerabilities, leaked secrets, and dependency issues using the [Sentinel API](https://sentinel.deepsource.com), and auto-fix detected issues.
 
-- **Use when:** you want to run a security scan on a repository or codebase using Autofix Bot
+- **Use when:** you want to run a security scan on a repository or codebase using Sentinel
 - **Use when:** you want to analyze code changes or pull requests for vulnerabilities
-- **Use when:** you want to auto-fix security issues detected by Autofix Bot
+- **Use when:** you want to auto-fix security issues detected by Sentinel
 - **Includes:** sync and polling scripts for automated workflows, full API reference
 
 ### [deepsource](skills/deepsource)
@@ -33,7 +33,7 @@ npx skills add DeepSourceCorp/skills
 Install a specific skill:
 
 ```
-npx skills add DeepSourceCorp/skills -s autofix-bot-api
+npx skills add DeepSourceCorp/skills -s sentinel-api
 npx skills add DeepSourceCorp/skills -s deepsource
 ```
 
@@ -43,9 +43,9 @@ Skills work with [18+ AI agents](https://skills.sh) including Claude Code, GitHu
 
 Once installed, skills are automatically available to your AI agent. Just ask naturally:
 
-- "Scan this repo for security vulnerabilities using Autofix Bot"
-- "Run Autofix Bot on my latest changes and fix any issues"
-- "Upload this repository to Autofix Bot and analyze it"
+- "Scan this repo for security vulnerabilities using Sentinel"
+- "Run Sentinel on my latest changes and fix any issues"
+- "Upload this repository to Sentinel and analyze it"
 - "Show me the critical code issues on DeepSource"
 - "Check for dependency vulnerabilities on DeepSource"
 - "What's the DeepSource report card for this pull request?"

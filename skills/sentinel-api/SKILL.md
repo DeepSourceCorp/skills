@@ -1,26 +1,26 @@
 ---
-name: autofix-bot-api
+name: sentinel-api
 description: >
   Scan code for security vulnerabilities, leaked secrets, and dependency issues using the
-  Autofix Bot API (api.autofix.bot), and auto-fix detected issues. Use this skill when asked to:
-  (1) Scan or analyze a repository or code for security issues, secrets, or vulnerabilities using Autofix Bot,
-  (2) Upload/sync a local git repository to Autofix Bot for analysis,
-  (3) Run Autofix Bot on code changes, pull requests, or patches,
-  (4) Apply auto-fixes from Autofix Bot analysis results.
-  Requires an Autofix Bot API key (environment variable AUTOFIX_BOT_API_KEY).
+  Sentinel API (sentinel.deepsource.com), and auto-fix detected issues. Use this skill when asked to:
+  (1) Scan or analyze a repository or code for security issues, secrets, or vulnerabilities using Sentinel,
+  (2) Upload/sync a local git repository to Sentinel for analysis,
+  (3) Run Sentinel on code changes, pull requests, or patches,
+  (4) Apply auto-fixes from Sentinel analysis results.
+  Requires a Sentinel API key (environment variable SENTINEL_API_KEY).
 ---
 
-# Autofix Bot API
+# Sentinel API
 
-Scan code for security vulnerabilities, secrets, and dependency issues via the Autofix Bot REST API, and auto-fix detected issues.
+Scan code for security vulnerabilities, secrets, and dependency issues via the Sentinel REST API, and auto-fix detected issues.
 
 ## Authentication
 
-All API calls require a Bearer token. Read the key from the `AUTOFIX_BOT_API_KEY` environment variable:
+All API calls require a Bearer token. Read the key from the `SENTINEL_API_KEY` environment variable:
 
 ```bash
-curl https://api.autofix.bot/workspace \
-  -H "Authorization: Bearer $AUTOFIX_BOT_API_KEY"
+curl https://sentinel.deepsource.com/api/v1/workspace \
+  -H "Authorization: Bearer $SENTINEL_API_KEY"
 ```
 
 If the key is not set, ask the user to provide it. Never hardcode API keys or pass them as command-line arguments. All bundled scripts read from this environment variable automatically.
@@ -30,8 +30,8 @@ If the key is not set, ask the user to provide it. Never hardcode API keys or pa
 ### Step 1: Create a repository
 
 ```bash
-curl -X POST https://api.autofix.bot/repositories \
-  -H "Authorization: Bearer $AUTOFIX_BOT_API_KEY" \
+curl -X POST https://sentinel.deepsource.com/api/v1/repositories \
+  -H "Authorization: Bearer $SENTINEL_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "my-repo",
@@ -79,8 +79,8 @@ The script creates a git bundle, obtains a signed upload URL, uploads the bundle
 ### Step 3: Run analysis
 
 ```bash
-curl -X POST https://api.autofix.bot/analysis \
-  -H "Authorization: Bearer $AUTOFIX_BOT_API_KEY" \
+curl -X POST https://sentinel.deepsource.com/api/v1/analysis \
+  -H "Authorization: Bearer $SENTINEL_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "type": "repository",
